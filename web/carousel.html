@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QGIS flood screening - synthetic sensitivity test</title>
+    <link rel="stylesheet" href="carousel.css" />
+  </head>
+  <body>
+    <main>
+      <section class="page page--dark hero">
+        <div class="topline"><span>QGIS / FLOOD SCREENING</span><span>SYNTHETIC CASE 01</span></div>
+        <div class="hero-copy">
+          <p class="eyebrow">CONTROLLED SENSITIVITY TEST</p>
+          <h1>What does one drainage assumption change?</h1>
+          <p class="lede">Not a design answer. A visual, reproducible way to locate where a screening model moved after one controlled input changed.</p>
+          <div class="hero-chips" aria-label="Key framing chips">
+            <span>ONE INPUT CHANGED</span>
+            <span>SAME TERRAIN</span>
+            <span>SAME STORM</span>
+          </div>
+        </div>
+        <figure class="visual visual--hero">
+          <img src="public/assets/hero-comparison.png" alt="Baseline, synthetic drain, and spatial difference model outputs" />
+          <figcaption><span>01 / READ THE DIFFERENCE</span><strong>The orange line is the only changed input.</strong></figcaption>
+        </figure>
+        <div class="hero-foot"><span class="status-dot"></span><span>Same terrain · same storm · same soil assumptions</span><span>QGIS 3.44.10 / Flood Simulation Studio 1.1.2</span></div>
+        <div class="page-number">01 <span>/ 05</span></div>
+      </section>
+
+      <section class="page page--light test">
+        <div class="topline topline--light"><span>THE EXPERIMENT</span><span>NO REAL-SITE CLAIM</span></div>
+        <div class="section-heading">
+          <p class="eyebrow eyebrow--blue">MAKE THE ASSUMPTION VISIBLE</p>
+          <h2>Change one thing.<br />Keep the rest inspectable.</h2>
+        </div>
+        <div class="split-visuals">
+          <figure class="visual visual--framed">
+            <img src="public/assets/setup-diagram.png" alt="Synthetic terrain and storm configuration" />
+              <figcaption><span>THE SETUP</span><strong>400 m basin · 80 mm / 2 h</strong></figcaption>
+          </figure>
+          <aside class="parameter-rail">
+            <p class="rail-label">FIXED INPUTS</p>
+            <dl>
+              <div><dt>grid</dt><dd>80 × 80 at 5 m</dd></div>
+              <div><dt>duration</dt><dd>4 h / 5 min step</dd></div>
+              <div><dt>infiltration</dt><dd>8 mm/h, cap 16 mm</dd></div>
+              <div><dt>roughness</dt><dd>Manning n = 0.045</dd></div>
+            </dl>
+            <div class="changed-input"><span>ONLY DELTA</span><b>Synthetic line drain<br />28 mm/h</b></div>
+          </aside>
+        </div>
+        <div class="callout callout--coral"><span>BOUNDARY</span><p>No client data, local IDF, calibrated depth, or pipe-capacity claim is involved.</p></div>
+        <div class="page-number page-number--light">02 <span>/ 05</span></div>
+      </section>
+
+      <section class="page page--ink trail">
+        <div class="topline"><span>THE EVIDENCE TRAIL</span><span>ONE LOCAL RUN</span></div>
+        <div class="section-heading section-heading--dark">
+          <p class="eyebrow">MAPS SHOULD BE TRACEABLE</p>
+          <h2>Every conclusion should have<br />a way back to its inputs.</h2>
+        </div>
+        <figure class="visual visual--wide">
+          <img src="public/assets/audit-board.png" alt="Synthetic terrain, baseline output, difference output, and run manifest" />
+          <figcaption><span>TRACEABILITY, NOT DECORATION</span><strong>Each panel corresponds to a persisted input or output object.</strong></figcaption>
+        </figure>
+        <div class="manifest-row">
+          <div class="manifest-card"><span class="file-tag">01</span><p>scenario parameters</p></div>
+          <div class="connector"></div>
+          <div class="manifest-card"><span class="file-tag">02</span><p>returned depth rasters</p></div>
+          <div class="connector"></div>
+          <div class="manifest-card"><span class="file-tag">03</span><p>summary metrics + paths</p></div>
+        </div>
+        <p class="mono">outputs/synthetic-case-01/run_manifest.json</p>
+        <div class="page-number">03 <span>/ 05</span></div>
+      </section>
+
+      <section class="page page--light delta">
+        <div class="topline topline--light"><span>THE OBSERVABLE DELTA</span><span>MODELED, NOT VALIDATED</span></div>
+        <div class="section-heading">
+          <p class="eyebrow eyebrow--blue">THE SIGNAL IS MODEST</p>
+          <h2>The output moved.<br />The claim stays narrow.</h2>
+        </div>
+        <figure class="visual visual--result">
+          <img src="public/assets/result-board.png" alt="Percentage changes and spatial difference from the synthetic drainage scenario" />
+          <figcaption><span>RETURNED SCENARIO DIFFERENCE</span><strong>The map identifies the location of the change, not a verified intervention.</strong></figcaption>
+        </figure>
+        <div class="metrics">
+          <article><span>FLOODED AREA</span><b>-1.1%</b><small>14.252 ha → 14.095 ha</small></article>
+          <article><span>STORED VOLUME</span><b>-2.1%</b><small>11,494 m3 → 11,250 m3</small></article>
+          <article><span>PEAK DEPTH</span><b>-3.9%</b><small>0.127 m → 0.122 m</small></article>
+        </div>
+        <div class="callout callout--navy"><span>INTERPRETATION</span><p>237 m3 was removed in this synthetic run. That is a next drainage question, not an answer.</p></div>
+        <div class="page-number page-number--light">04 <span>/ 05</span></div>
+      </section>
+
+      <section class="page page--dark use">
+        <div class="topline"><span>HOW TO USE THIS</span><span>SCREENING ONLY</span></div>
+        <div class="section-heading section-heading--dark">
+          <p class="eyebrow">TURN A MAP INTO A QUESTION</p>
+          <h2>Use it to decide what to<br />investigate next.</h2>
+        </div>
+        <div class="use-layout">
+          <figure class="visual visual--decision">
+            <img src="public/assets/decision-map.png" alt="Annotated spatial difference map" />
+            <figcaption><span>QUESTION-FINDING AID</span><strong>Inspect a small, located change before escalating.</strong></figcaption>
+          </figure>
+          <div class="use-notes">
+            <article class="note note--good"><span>USEFUL FOR</span><p>Making assumptions visible.<br />Comparing a controlled change.<br />Choosing the next terrain, drainage, or rainfall question.</p></article>
+            <article class="note note--stop"><span>NOT EVIDENCE OF</span><p>Calibrated depth or velocity.<br />Pipe capacity or a local design storm.<br />Engineering certification or client outcome.</p></article>
+          </div>
+        </div>
+        <div class="question"><span>THE PRACTITIONER QUESTION</span><p>What is the minimum evidence you want before a GIS screening output can shape the next modelling decision?</p></div>
+        <div class="page-number">05 <span>/ 05</span></div>
+      </section>
+    </main>
+  </body>
+</html>

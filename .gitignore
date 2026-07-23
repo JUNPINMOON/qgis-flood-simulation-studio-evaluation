@@ -1,0 +1,35 @@
+# External inputs and raw model artefacts stay local by default.
+data/raw/*
+data/derived/*
+outputs/*
+qgis/*.qgz
+qgis/*.qgs
+qgis/*.gpkg
+qgis/*.tif
+qgis/*.tiff
+qgis/*.aux.xml
+scripts/__pycache__/
+tmp/
+.omx/
+*.log
+
+!data/raw/.gitkeep
+!data/derived/.gitkeep
+!outputs/.gitkeep
+!outputs/pdf/
+outputs/pdf/*
+!outputs/pdf/qgis-flood-screening-synthetic-case-01-v4.pdf
+!outputs/pdf/qgis-flood-screening-synthetic-case-01-v5.pdf
+
+# The public repository exposes only the current evidence narrative, not stale
+# drafts or prior layout experiments retained locally for comparison.
+docs/*
+!docs/design-reboot.md
+!docs/experiment-contract.md
+!docs/reference-patterns.md
+!docs/synthetic-case-01.md
+scripts/*
+!scripts/export_carousel_v4.ps1
+!scripts/export_carousel_v5.ps1
+!scripts/run_synthetic_case.py
+!scripts/crawl_design_references.py
